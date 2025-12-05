@@ -44,7 +44,12 @@ import {
   PlusCircle,
   Trash2,
   Star,
-  ChefHat
+  ChefHat,
+  Info,
+  HelpCircle,
+  ExternalLink,
+  Mail,
+  Send as SendIcon
 } from 'lucide-react';
 
 // Change the ASSETS constant at the top of App.jsx like this:
@@ -685,9 +690,300 @@ function LoginPage({ onLogin, loginHint }) {
   );
 }
 
+// --- COMPONENT: INFO & SUPPORT MODAL ---
+function InfoSupportModal({ onClose }) {
+  const [feedbackForm, setFeedbackForm] = useState({
+    name: '',
+    email: '',
+    message: '',
+    rating: 0,
+    category: 'general'
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFeedbackForm(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleRatingClick = (rating) => {
+    setFeedbackForm(prev => ({ ...prev, rating }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Validation
+    if (!feedbackForm.name.trim() || !feedbackForm.email.trim() || !feedbackForm.message.trim()) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    if (!feedbackForm.email.includes('@')) {
+      alert('Please enter a valid email address');
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      console.log('Feedback submitted:', feedbackForm);
+      setIsSubmitting(false);
+      setSubmitSuccess(true);
+      
+      // Reset form after 2 seconds
+      setTimeout(() => {
+        setFeedbackForm({
+          name: '',
+          email: '',
+          message: '',
+          rating: 0,
+          category: 'general'
+        });
+        setSubmitSuccess(false);
+      }, 2000);
+    }, 1500);
+  };
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+        className="bg-[#0f0f0f] w-full max-w-2xl max-h-[90vh] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-white/5 flex justify-between items-center bg-gradient-to-r from-red-900/20 to-orange-900/20">
+          <div>
+            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+              <Info size={24} className="text-red-500" />
+              Info & Support
+            </h2>
+            <p className="text-xs text-neutral-400 mt-1">About the Developer & Feedback</p>
+          </div>
+          <button 
+            onClick={onClose} 
+            className="text-neutral-500 hover:text-white transition-colors p-2 hover:bg-white/5 rounded-lg"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+          {/* Creator Information Section */}
+          <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+            <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <User size={20} className="text-red-500" />
+              Developer Information
+            </h3>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-red-500 to-orange-500 flex items-center justify-center text-2xl font-bold text-white">
+                  PY
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-xl font-bold text-white">PIYUSH YADAV</h4>
+                  <p className="text-sm text-neutral-400 mt-1">B.Tech - IT Branch</p>
+                  <p className="text-sm text-neutral-400">3rd Year</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <a
+                  href="https://www.linkedin.com/in/piyush-yadav-195279261/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:border-red-500/50 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
+                    <Globe size={20} className="text-blue-400" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-neutral-500">LinkedIn</p>
+                    <p className="text-sm text-white group-hover:text-red-400 transition-colors">View Profile</p>
+                  </div>
+                  <ExternalLink size={16} className="text-neutral-500 group-hover:text-red-400" />
+                </a>
+
+                <a
+                  href="https://github.com/PiyushYadav2005"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:border-red-500/50 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-purple-600/20 flex items-center justify-center">
+                    <Globe size={20} className="text-purple-400" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-neutral-500">GitHub</p>
+                    <p className="text-sm text-white group-hover:text-red-400 transition-colors">View Profile</p>
+                  </div>
+                  <ExternalLink size={16} className="text-neutral-500 group-hover:text-red-400" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Feedback Form Section */}
+          <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+            <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <MessageSquare size={20} className="text-red-500" />
+              Feedback Form
+            </h3>
+            <p className="text-xs text-neutral-400 mb-6">We'd love to hear your thoughts! Your feedback helps us improve.</p>
+
+            {submitSuccess ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-green-500/20 border border-green-500/50 rounded-xl p-6 text-center"
+              >
+                <CheckCircle size={48} className="text-green-400 mx-auto mb-3" />
+                <h4 className="text-lg font-semibold text-green-400 mb-2">Thank You!</h4>
+                <p className="text-sm text-neutral-300">Your feedback has been submitted successfully.</p>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">
+                      Your Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={feedbackForm.name}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-red-500/50 transition-colors"
+                      placeholder="Enter your name"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={feedbackForm.email}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-red-500/50 transition-colors"
+                      placeholder="your.email@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">
+                    Category
+                  </label>
+                  <select
+                    name="category"
+                    value={feedbackForm.category}
+                    onChange={handleInputChange}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-red-500/50 transition-colors"
+                  >
+                    <option value="general">General Feedback</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="suggestion">Suggestion</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">
+                    Rating
+                  </label>
+                  <div className="flex gap-2">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => handleRatingClick(star)}
+                        className={`p-2 rounded-lg transition-all ${
+                          feedbackForm.rating >= star
+                            ? 'bg-red-500/20 text-red-400'
+                            : 'bg-white/5 text-neutral-500 hover:bg-white/10'
+                        }`}
+                      >
+                        <Star size={20} className={feedbackForm.rating >= star ? 'fill-current' : ''} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">
+                    Your Message <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    name="message"
+                    value={feedbackForm.message}
+                    onChange={handleInputChange}
+                    required
+                    rows={5}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-red-500/50 transition-colors resize-none"
+                    placeholder="Share your thoughts, suggestions, or report any issues..."
+                  />
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="flex-1 px-4 py-3 rounded-xl border border-white/10 text-sm text-neutral-400 hover:text-white hover:border-white/30 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`flex-1 px-6 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 ${
+                      isSubmitting
+                        ? 'bg-neutral-700 text-neutral-300 cursor-not-allowed'
+                        : 'bg-gradient-to-r from-red-600 to-orange-600 text-white hover:from-red-700 hover:to-orange-700'
+                    }`}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        <SendIcon size={16} />
+                        Submit Feedback
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 // --- COMPONENT: DASHBOARD LAYOUT ---
 function DashboardLayout({ user, onLogout, students }) {
   const [activeTab, setActiveTab] = useState('attendance');
+  const [showInfoModal, setShowInfoModal] = useState(false);
 
   const renderContent = () => {
     switch(activeTab) {
@@ -767,6 +1063,15 @@ function DashboardLayout({ user, onLogout, students }) {
             <p className="text-xs text-neutral-500">Welcome back, {user.name}</p>
           </div>
           <div className="flex items-center gap-4">
+             <button
+               onClick={() => setShowInfoModal(true)}
+               className="text-neutral-400 hover:text-white transition-colors flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-white/5"
+               title="Info & Support"
+             >
+               <Info size={20} />
+               <span className="text-xs hidden md:inline">Info & Support</span>
+             </button>
+             <div className="h-8 w-[1px] bg-white/10"></div>
              <div className="relative">
                 <Bell size={20} className="text-neutral-400 hover:text-white cursor-pointer transition-colors" />
                 <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
@@ -780,6 +1085,13 @@ function DashboardLayout({ user, onLogout, students }) {
            {renderContent()}
         </div>
       </main>
+
+      {/* Info & Support Modal */}
+      <AnimatePresence>
+        {showInfoModal && (
+          <InfoSupportModal onClose={() => setShowInfoModal(false)} />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
